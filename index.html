@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FreeZone - discover free games and apps from official publishers.">
+  <title>FreeZone | Games & Apps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip">FREEZONE STORE <span>•</span> DISCOVER YOUR NEXT FAVORITE GAME</div>
+
+  <header class="header">
+    <a class="brand" href="#home"><span class="brand-mark">F</span> FREE<span>ZONE</span></a>
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="login-btn" id="openAuth">LOGIN / SIGN UP</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> THE FREE DOWNLOAD HUB</div>
+        <h1>LEVEL UP<br>YOUR <span>PLAY.</span></h1>
+        <p>Discover exciting games and useful apps. Find your next download, all in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#games">EXPLORE GAMES <span>↗</span></a>
+          <a class="text-link" href="#apps">Browse apps</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>FREE</strong><small>to discover</small></div>
+          <i></i>
+          <div><strong>PC + MORE</strong><small>platforms</small></div>
+          <i></i>
+          <div><strong>OFFICIAL</strong><small>publisher links</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <div class="hero-frame">
+          <img src="https://staticg.sportskeeda.com/editor/2024/12/bc4f6-17333590714439-1920.jpg" alt="Minecraft cherry blossom landscape">
+          <div class="frame-label"><span>FEATURED WORLD</span><b>MINECRAFT</b></div>
+        </div>
+        <div class="floating-chip chip-one">✦ GAME ON</div>
+        <div class="floating-chip chip-two">100% DISCOVERY</div>
+      </div>
+    </section>
+
+    <section class="featured section-wrap">
+      <div class="featured-image">
+        <img src="https://minecraft.fr/wp-content/uploads/2024/11/cerisier-auroras-shaders-minecraft-1200x675.jpg" alt="Minecraft cherry grove with enhanced lighting">
+        <span class="image-tag">FEATURED GAME</span>
+      </div>
+      <div class="featured-copy">
+        <p class="eyebrow">BUILD • EXPLORE • SURVIVE</p>
+        <h2>MAKE YOUR<br>OWN <span>WORLD.</span></h2>
+        <p>Explore endless blocky landscapes, build amazing creations and start your next adventure in Minecraft.</p>
+        <a class="btn btn-yellow" href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer">OFFICIAL MINECRAFT SITE ↗</a>
+        <small class="fine-print">Minecraft is a paid game. This button opens the official website; availability and price depend on your region and platform.</small>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="games">
+      <div class="section-heading">
+        <div><p class="eyebrow">PICK YOUR NEXT ADVENTURE</p><h2>POPULAR <span>GAMES</span></h2></div>
+        <span class="result-count" id="gameCount"></span>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search games..."></label>
+        <select id="gameCategory" aria-label="Filter game category">
+          <option value="all">All categories</option><option>Sandbox</option><option>Racing</option><option>Strategy</option><option>Adventure</option>
+        </select>
+      </div>
+      <div class="cards" id="gameGrid"></div>
+    </section>
+
+    <section class="catalog apps-area" id="apps">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">TOOLS THAT GET IT DONE</p><h2>USEFUL <span>APPS</span></h2></div>
+          <span class="result-count" id="appCount"></span>
+        </div>
+        <div class="filters">
+          <label class="search-box"><span>⌕</span><input id="appSearch" type="search" placeholder="Search apps..."></label>
+          <select id="appCategory" aria-label="Filter app category">
+            <option value="all">All categories</option><option>Creative</option><option>Media</option><option>Browser</option><option>Utility</option>
+          </select>
+        </div>
+        <div class="cards" id="appGrid"></div>
+      </div>
+    </section>
+
+    <section class="safety section-wrap" id="about">
+      <div class="safety-icon">✓</div>
+      <div><p class="eyebrow">DOWNLOAD SMART</p><h2>FREE TO EXPLORE.<br><span>SAFER TO DOWNLOAD.</span></h2></div>
+      <p>FreeZone is a discovery catalogue. Download buttons open publisher websites. Check the publisher, licence, system requirements and terms before installing. Only download software you are allowed to use.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#home"><span class="brand-mark">F</span> FREE<span>ZONE</span></a>
+    <p>© <span id="year"></span> FreeZone. Independent demo website.</p>
+    <a href="https://www.minecraft.net/" target="_blank" rel="noopener noreferrer">Minecraft official site ↗</a>
+  </footer>
+
+  <dialog class="auth-dialog" id="authDialog">
+    <form class="auth-panel" id="authForm">
+      <button type="button" class="close-btn" id="closeAuth" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME TO FREEZONE</p>
+      <h2 id="authHeading">LOGIN</h2>
+      <label>Email address<input id="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="password" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+      <button class="btn btn-yellow auth-submit" id="authSubmit" type="submit">LOGIN</button>
+      <p class="auth-switch"><span id="switchPrompt">New to FreeZone?</span> <button type="button" id="switchMode">Create account</button></p>
+      <p class="auth-note">Demo interface only. Secure accounts require a backend and database; this form does not save passwords.</p>
+      <p id="authMessage" role="status"></p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
